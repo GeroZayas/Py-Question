@@ -5,7 +5,7 @@ package py_question
 // ▐▌   ▐▛▚▖▐▌▐▌   ▐▛▚▞▜▌  █  ▐▌   ▐▌   
 // ▐▛▀▀▘▐▌ ▝▜▌▐▛▀▀▘▐▌  ▐▌  █  ▐▛▀▀▘ ▝▀▚▖
 // ▐▙▄▄▖▐▌  ▐▌▐▙▄▄▖▐▌  ▐▌▗▄█▄▖▐▙▄▄▖▗▄▄▞▘
-                                     
+
 // As Enemies for the game we can use Other languages logos
 // They will have power according to real life, for example
 // C++ very powerful and heavy, capable of more damage
@@ -13,148 +13,178 @@ package py_question
 // and shouts "Null Pointer!!" or "SEGMENTATION FAULT!!" something like that, funny
 // The we have Rust, porwerful too, we can Lua, we can have OCaml, Scala, JavaScript
 
+//  ---------------- PURPOSE OF THE GAME ----------------
+// Answer as many questions as possible, correctly, 
+// while avoiding getting killed by The enemy Languages!
+//  -----------------------------------------------------
+
 
 import "core:fmt"
+import "core:math/rand"
 import "core:slice"
 import rl "raylib"
-import "core:math/rand"
 
 // Constants
 
-SCREEN_WIDTH :: 1000
+SCREEN_WIDTH :: 1200
 SCREEN_HEIGHT :: 800
 
-FONT_SIZE_TITLE:: 40
+FONT_SIZE_TITLE :: 30
 
-BACKGROUND_COLOR :: rl.Color{254, 217, 164, 255*0.8}
+BACKGROUND_COLOR :: rl.Color{254, 217, 164, 255 * 0.8}
 
 ColorCollection :: struct {
-    light_brown: rl.Color,
-    dark_brown: rl.Color,
-    pink: rl.Color,
+	light_brown: rl.Color,
+	dark_brown:  rl.Color,
+	pink:        rl.Color,
 }
 
-COLORS := ColorCollection{
-    light_brown = rl.Color{115, 69, 1, u8(255*0.8)},
-    dark_brown = rl.Color{59, 44, 20, 255},
-    pink = rl.Color{252, 170, 191, 255},
+COLORS := ColorCollection {
+	light_brown = rl.Color{115, 69, 1, u8(255 * 0.8)},
+	dark_brown  = rl.Color{59, 44, 20, 255},
+	pink        = rl.Color{252, 170, 191, 255},
 }
 
 Circle :: struct {
-    x: f32,
-    y: f32,
-    radius: f32,
-    color: rl.Color,
+	x:      f32,
+	y:      f32,
+	radius: f32,
+	color:  rl.Color,
 }
-
 
 
 main :: proc() {
 
-    rl.SetConfigFlags({.WINDOW_RESIZABLE})
+	// rl.SetConfigFlags({.WINDOW_RESIZABLE})
 
-    rl.InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Py Question")
-    defer rl.CloseWindow() 
-    rl.SetTargetFPS(60)
+	rl.InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Py Question")
+	defer rl.CloseWindow()
+	rl.SetTargetFPS(60)
 
-    sprite := rl.LoadTexture("assets/python-logo.png")
-    defer rl.UnloadTexture(sprite)
+	sprite := rl.LoadTexture("resources/images/python-logo.png")
+	defer rl.UnloadTexture(sprite)
 
-    sprite_width := f32(sprite.width) 
-    sprite_height := f32(sprite.height)
+	sprite_width := f32(sprite.width)
+	sprite_height := f32(sprite.height)
 
-    scale := f32(0.1)
+	scale := f32(0.1)
 
-    // Scaled dimensions
-    scaled_width := f32(sprite.width) * scale
-    scaled_height := f32(sprite.height) * scale
-    
-    position := rl.Vector2{
-        (f32(rl.GetScreenWidth()) - scaled_width) / 2,
-        (f32(rl.GetScreenHeight()) - scaled_height) / 2
-    }
+	// Scaled dimensions
+	scaled_width := f32(sprite.width) * scale
+	scaled_height := f32(sprite.height) * scale
 
-    rotation := f32(0)
+	sprite_position := rl.Vector2 {
+		(f32(rl.GetScreenWidth()) - scaled_width) / 2,
+		(f32(rl.GetScreenHeight()) - scaled_height) / 2,
+	}
 
-    speed := f32(450.0)  
+	rotation := f32(0)
 
+	speed := f32(450.0)
 
-    // - - - CIRCLES - - - 
-    circles := [4]Circle {
-        Circle {
-            x = f32(rand.int31_max(SCREEN_WIDTH  - 140)),
-            y = f32(rand.int31_max(SCREEN_HEIGHT  - 140)),
-            radius = 70,
-            color = COLORS.light_brown,
-        },
-        Circle {
-            x = f32(rand.int31_max(SCREEN_WIDTH  - 140)),
-            y = f32(rand.int31_max(SCREEN_HEIGHT  - 140)),
-            radius = 70,
-            color = COLORS.dark_brown,
-        },
-        Circle {
-            x = f32(rand.int31_max(SCREEN_WIDTH  - 140)),
-            y = f32(rand.int31_max(SCREEN_HEIGHT  - 140)),
-            radius = 70,
-            color = COLORS.pink,
-        },
-        Circle {
-            x = f32(rand.int31_max(SCREEN_WIDTH  - 140)),
-            y = f32(rand.int31_max(SCREEN_HEIGHT  - 140)),
-            radius = 70,
-            color = rl.RED,
-        },
+	// FONT FAMILY
+	font_size := f32(80)
+	custom_font := rl.LoadFontEx(
+		"./resources/fonts/0xProtoNerdFontMono-Regular.ttf",
+		i32(font_size),
+		nil,
+		0,
+	)
 
-    }
+	title :: "MOVE Py and Get a Question!"
+
+	title_position := rl.Vector2 {
+		f32((rl.GetScreenWidth() - rl.MeasureText(title, FONT_SIZE_TITLE)) / 2),
+		10, // or whatever top margin you want
+	}
 
 
-    // = = = = = = = = = = GAME LOOP = = = = = = = = = =    
+	// - - - CIRCLES - - - 
+	circles := [4]Circle {
+		Circle {
+			x = f32(rand.int31_max(SCREEN_WIDTH - 140)),
+			y = f32(rand.int31_max(SCREEN_HEIGHT - 140)),
+			radius = 70,
+			color = COLORS.light_brown,
+		},
+		Circle {
+			x = f32(rand.int31_max(SCREEN_WIDTH - 140)),
+			y = f32(rand.int31_max(SCREEN_HEIGHT - 140)),
+			radius = 70,
+			color = COLORS.dark_brown,
+		},
+		Circle {
+			x = f32(rand.int31_max(SCREEN_WIDTH - 140)),
+			y = f32(rand.int31_max(SCREEN_HEIGHT - 140)),
+			radius = 70,
+			color = COLORS.pink,
+		},
+		Circle {
+			x = f32(rand.int31_max(SCREEN_WIDTH - 140)),
+			y = f32(rand.int31_max(SCREEN_HEIGHT - 140)),
+			radius = 70,
+			color = rl.RED,
+		},
+	}
 
-    for !rl.WindowShouldClose() { // Detect window close button or ESC key
-        // HANDLE THE INPUT
-        if rl.IsKeyDown(rl.KeyboardKey.UP){
-            position.y -= speed * rl.GetFrameTime()
+
+	// = = = = = = = = = = GAME LOOP = = = = = = = = = =    
+
+	for !rl.WindowShouldClose() { 	// Detect window close button or ESC key
+		// HANDLE THE INPUT
+		if rl.IsKeyDown(rl.KeyboardKey.UP) {
+			sprite_position.y -= speed * rl.GetFrameTime()
+		}
+
+		if rl.IsKeyDown(rl.KeyboardKey.DOWN) {
+			sprite_position.y += speed * rl.GetFrameTime()
+		}
+		if rl.IsKeyDown(rl.KeyboardKey.LEFT) {
+			sprite_position.x -= speed * rl.GetFrameTime()
+		}
+		if rl.IsKeyDown(rl.KeyboardKey.RIGHT) {
+			sprite_position.x += speed * rl.GetFrameTime()
+		}
+
+		if sprite_position.y > f32(rl.GetScreenHeight() - i32(scaled_height)) {
+			sprite_position.y = f32(rl.GetScreenHeight() - i32(scaled_height))
+		}
+
+        if sprite_position.y < 0 {
+            sprite_position.y = 0
         }
 
-        if rl.IsKeyDown(rl.KeyboardKey.DOWN) {
-            position.y += speed * rl.GetFrameTime()
-        }
-        if rl.IsKeyDown(rl.KeyboardKey.LEFT) {
-            position.x -= speed * rl.GetFrameTime()
-        }
-        if rl.IsKeyDown(rl.KeyboardKey.RIGHT) {
-            position.x += speed * rl.GetFrameTime()
+        if sprite_position.x < 0 {
+            sprite_position.x = 0
         }
 
-        rl.BeginDrawing()
-        defer rl.EndDrawing()
-        rl.ClearBackground(BACKGROUND_COLOR)
+		if sprite_position.x > f32(rl.GetScreenWidth() - i32(scaled_width)) {
+			sprite_position.x = f32(rl.GetScreenWidth() - i32(scaled_width))
+		}
 
-        title :: "MOVE Py and Get a Question!"
-        
-        rl.DrawText(
-            title, rl.GetScreenWidth()/2 - rl.MeasureText(title, FONT_SIZE_TITLE)/2,
-            rl.GetScreenHeight()/50,
-            FONT_SIZE_TITLE, 
-            rl.DARKBROWN
-            )
+        rl.DrawRectangleV({0, 0}, {100, 50}, rl.GREEN)
 
 
-        rl.DrawTextureEx(sprite, position, rotation, scale, rl.WHITE)
-
-        for circle in circles {
-            rl.DrawCircle(
-                i32(circle.x),
-                i32(circle.y),
-                circle.radius,
-                circle.color
-            )
-        }
+		rl.DrawTextEx(custom_font, title, title_position, FONT_SIZE_TITLE, 0, rl.DARKBROWN)
 
 
+		for circle in circles {
+			rl.DrawCircle(i32(circle.x), i32(circle.y), circle.radius, circle.color)
+		}
 
-    }
+
+		rl.DrawTextureEx(sprite, sprite_position, rotation, scale, rl.WHITE)
+
+
+		// = = = = = = = = = = = = = = BEGIN DRAWING = = = = = = = = = = = 
+
+		rl.BeginDrawing()
+		defer rl.EndDrawing()
+
+		rl.ClearBackground(BACKGROUND_COLOR)
+
+
+	}
 
 
 }
