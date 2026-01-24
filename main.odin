@@ -104,32 +104,31 @@ main :: proc() {
 		Circle {
 			x = f32(rand.int31_max(SCREEN_WIDTH - 140)),
 			y = f32(rand.int31_max(SCREEN_HEIGHT - 140)),
-			radius = 70,
+			radius = 20,
 			color = COLORS.light_brown,
 		},
 		Circle {
 			x = f32(rand.int31_max(SCREEN_WIDTH - 140)),
 			y = f32(rand.int31_max(SCREEN_HEIGHT - 140)),
-			radius = 70,
+			radius = 20,
 			color = COLORS.dark_brown,
 		},
 		Circle {
 			x = f32(rand.int31_max(SCREEN_WIDTH - 140)),
 			y = f32(rand.int31_max(SCREEN_HEIGHT - 140)),
-			radius = 70,
+			radius = 20,
 			color = COLORS.pink,
 		},
 		Circle {
 			x = f32(rand.int31_max(SCREEN_WIDTH - 140)),
 			y = f32(rand.int31_max(SCREEN_HEIGHT - 140)),
-			radius = 70,
+			radius = 20,
 			color = rl.RED,
 		},
 	}
 
 
 	// = = = = = = = = = = GAME LOOP = = = = = = = = = =    
-
 	for !rl.WindowShouldClose() { 	// Detect window close button or ESC key
 		// HANDLE THE INPUT
 		if rl.IsKeyDown(rl.KeyboardKey.UP) {
@@ -146,23 +145,37 @@ main :: proc() {
 			sprite_position.x += speed * rl.GetFrameTime()
 		}
 
+		// = = = = = = = = = = = = = = = = = = = = = = = = =  
+		// Contain the SPRITE INSIDE THE SCREEN
+		// = = = = = = = = = = = = = = = = = = = = = = = = =  
+
+
 		if sprite_position.y > f32(rl.GetScreenHeight() - i32(scaled_height)) {
 			sprite_position.y = f32(rl.GetScreenHeight() - i32(scaled_height))
 		}
 
-        if sprite_position.y < 0 {
-            sprite_position.y = 0
-        }
+		if sprite_position.y < 0 {
+			sprite_position.y = 0
+		}
 
-        if sprite_position.x < 0 {
-            sprite_position.x = 0
-        }
+		if sprite_position.x < 0 {
+			sprite_position.x = 0
+		}
 
 		if sprite_position.x > f32(rl.GetScreenWidth() - i32(scaled_width)) {
 			sprite_position.x = f32(rl.GetScreenWidth() - i32(scaled_width))
 		}
 
-        rl.DrawRectangleV({0, 0}, {100, 50}, rl.GREEN)
+
+		// = = = = = = = = = = = = = = = = = = = = = = = = =  
+		// Check if Sprite (PLAYER) touches a Circle 
+		// = = = = = = = = = = = = = = = = = = = = = = = = =  
+
+		rect := rl.Rectangle{200,200, 100, 100}
+
+        rect_position := rl.Vector2{rect.x, rect.y}
+
+		rl.DrawRectangle(i32(rect.x), i32(rect.y), i32(rect.width), i32(rect.height), rl.GREEN)
 
 
 		rl.DrawTextEx(custom_font, title, title_position, FONT_SIZE_TITLE, 0, rl.DARKBROWN)
@@ -175,6 +188,26 @@ main :: proc() {
 
 		rl.DrawTextureEx(sprite, sprite_position, rotation, scale, rl.WHITE)
 
+		rect_center := rl.Vector2{rect.x, rect.y} 
+
+
+		distance := rl.Vector2Distance(rect_position, sprite_position)
+		max_distance := (f32(sprite.width) / 10)
+
+		// Check collision between rectangle and rect
+
+		if distance < max_distance {
+		    // Collision detected!
+		    rl.DrawTextEx(
+		        custom_font,
+		        "YOU JUST DIED",
+		        title_position + 30,
+		        FONT_SIZE_TITLE + 20,
+		        0,
+		        rl.DARKBROWN,
+		    )
+		}
+
 
 		// = = = = = = = = = = = = = = BEGIN DRAWING = = = = = = = = = = = 
 
@@ -183,8 +216,5 @@ main :: proc() {
 
 		rl.ClearBackground(BACKGROUND_COLOR)
 
-
 	}
-
-
 }
