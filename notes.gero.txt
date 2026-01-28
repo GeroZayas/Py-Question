@@ -1,0 +1,2 @@
+[OBJETIVO]: Cuando el python toca una de las bolas, sale un ventanita pop up, con una pregunta, tipo quiz, con botones y el usuario selecciona respuesta
+(MÁS ADELANTE): Si la respuesta es incorrecta

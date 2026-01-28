@@ -104,25 +104,25 @@ main :: proc() {
 		Circle {
 			x = f32(rand.int31_max(SCREEN_WIDTH - 140)),
 			y = f32(rand.int31_max(SCREEN_HEIGHT - 140)),
-			radius = 20,
+			radius = 40,
 			color = COLORS.light_brown,
 		},
 		Circle {
 			x = f32(rand.int31_max(SCREEN_WIDTH - 140)),
 			y = f32(rand.int31_max(SCREEN_HEIGHT - 140)),
-			radius = 20,
+			radius = 40,
 			color = COLORS.dark_brown,
 		},
 		Circle {
 			x = f32(rand.int31_max(SCREEN_WIDTH - 140)),
 			y = f32(rand.int31_max(SCREEN_HEIGHT - 140)),
-			radius = 20,
+			radius = 40,
 			color = COLORS.pink,
 		},
 		Circle {
 			x = f32(rand.int31_max(SCREEN_WIDTH - 140)),
 			y = f32(rand.int31_max(SCREEN_HEIGHT - 140)),
-			radius = 20,
+			radius = 40,
 			color = rl.RED,
 		},
 	}
@@ -171,7 +171,7 @@ main :: proc() {
 		// Check if Sprite (PLAYER) touches a Circle 
 		// = = = = = = = = = = = = = = = = = = = = = = = = =  
 
-		rect := rl.Rectangle{200,200, 100, 100}
+		rect := rl.Rectangle{300,200, 100, 100}
 
         rect_position := rl.Vector2{rect.x, rect.y}
 
