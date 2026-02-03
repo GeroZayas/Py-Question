@@ -1,2 +1,12 @@
 [OBJETIVO]: Cuando el python toca una de las bolas, sale un ventanita pop up, con una pregunta, tipo quiz, con botones y el usuario selecciona respuesta
-(MÁS ADELANTE): Si la respuesta es incorrecta
+    -> (MÁS ADELANTE): Si la respuesta es incorrecta se pierde % de vida o una vida
+
+[QUESTIONS] Cómo podemos saber la posición de cada bola? (Hay que otorgarle un ID a cada bola?)
+
+·---------·
+| [TODOs] |
+·---------·
+
+[FEAT] Necesitamos STRUCT para campos del Python player con LIVES uint8 y demás
+
+[FEAT] Necesitamos un JSON o similar con las preguntas y respuestas correctas

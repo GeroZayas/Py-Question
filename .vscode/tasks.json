@@ -1,0 +1,25 @@
+{
+	"version": "2.0.0",
+	"command": "",
+	"args": [],
+	"tasks": [
+		{
+			"label": "ODIN Build -debug",
+			"type": "shell",
+			"command": "odin build . -debug",
+			"group": "build"
+		},
+		{
+			"label": "ODIN Build normal",
+			"type": "shell",
+			"command": "odin build . -out:./builds/main",
+			"group": "build"
+		},
+		{
+			"label": "ODIN Run",
+			"type": "shell",
+			"command": "odin run .",
+			"group": "build"
+		},
+	]
+}
